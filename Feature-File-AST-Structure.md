@@ -1,3 +1,20 @@
+This abstract description contains the structure of the abstract syntax tree (AST) that the gherkin3 parser builds up. 
+
+### General guidelines
+* The AST should be separated from logic, logic should be rather in visitors.
+* The AST should not have circular references (e.g. no back reference from Scenario to Feature). The links should go down but not up.
+* No mutable state on the AST. The AST nodes should be immutable values.
+
+
+### Notes
+* In this pseudo code we used ruby naming convention, but this can be adapted to the concrete programming language.
+* We have not defined the interfaces / mixins that help processing the AST. These can be defined depending on the language specifics, if needed. We thought of:
+  * HasHeader - the ones that has keyword, title and description (Feature, Background, Scenario, Scenario Outline, Examples)
+  * HasTags - the ones with tags attached (Feature, Scenario, Scenario Outline, Examples)
+  * HasLocation - the ones with source location information (nearly all)
+  * HasSteps - the ones with steps inside (Background, Scenario, Scenario Outline)
+  * HasRows - the ones with table rows inside (Examples, DataTable)
+
 ## Feature
 * location : Location
 * language : string
@@ -6,7 +23,7 @@
 * title : string
 * description: string
 * background : Background
-* feature_elements : list of (Scenario or Scenario Outline)
+* scenario_definitions : list of (Scenario or Scenario Outline - ScenarioDefinition)
 * comments : list of Comment
 
 ## Background
@@ -16,7 +33,7 @@
 * description: string
 * steps : list of Step
 
-## Scenario
+## ScenarioDefinition (abstract)
 * location : Location
 * tags : list of Tag
 * keyword : string 
@@ -24,56 +41,56 @@
 * description: string
 * steps : list of Step
 
-## ScenarioOutline
-* location : Location
-* tags : list of Tag
-* keyword : string 
-* title : string
-* description: string
-* steps : list of OutlineStep
-* examples_tables : list of ExamplesTable
+## Scenario : ScenarioDefinition 
 
-## ExamplesTable
+## ScenarioOutline : ScenarioDefinition
+* examples : list of Examples
+
+## Examples
 * location : Location
 * tags : list of Tag
 * keyword : string 
 * title : string
 * description: string
 * header : TableRow
-* example_rows : list of TableRow
+* rows : list of TableRow
 
 ## Step
 * location : Location
 * keyword : string 
 * name : string
-* data_table_arg : DataTable
-* doc_string_arg : DocString
+* step_arg : (DataTable, DocString or EmptyStepArg - StepArg)
 
-## OutlineStep
-like Step
+## StepArg (abstract)
 
-## DocString
+## DocString : StepArg
 * location : Location
-* content_type : ???
+* content_type : string
 * content : string
 
-## DataTable
+## DataTable : StepArg
 * location : Location
 * rows : list of TableRow
 
+## EmptyStepArg : StepArg
+
 ## TableRow
 * location : Location
-* cells : list of string
+* cells : list of TableCell
 
-## Tag
-* location : Location
-* name : string
-
-## Comment
+## TableCell
 * location : Location
 * value : string
 
+## Tag
+* location : Location
+* name : string //including leading '@'
+
+## Comment
+* location : Location
+* value : string //the entire original line, so including '#' and whitespaces before/after
+
 ## Location
 * filepath : string
-* line_number : int
-* line_position : int
+* line : int // 1-based index
+* column : int // 1-based index
