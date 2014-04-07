@@ -60,14 +60,14 @@ This abstract description contains the structure of the abstract syntax tree (AS
 ## Step
 * location : Location
 * keyword : string 
-* name : string
+* text : string
 * step_arg : (DataTable, DocString or EmptyStepArg - StepArg)
 
 ## StepArg (abstract)
 
 ## DocString : StepArg
 * location : Location
-* content_type : string
+* content_type : string // hint for syntax highlighting, like in like in [GFM](https://help.github.com/articles/github-flavored-markdown) 
 * content : string
 
 ## DataTable : StepArg
@@ -77,12 +77,12 @@ This abstract description contains the structure of the abstract syntax tree (AS
 ## EmptyStepArg : StepArg
 
 ## TableRow
-* location : Location
+* location : Location //location of the first '|' character
 * cells : list of TableCell
 
 ## TableCell
-* location : Location
-* value : string
+* location : Location //location of the first non-whitespace character, or the location of the character after the left '|' if empty
+* value : string //trimmed
 
 ## Tag
 * location : Location
