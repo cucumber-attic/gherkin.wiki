@@ -1,0 +1,18 @@
+## .tokens file format
+
+Format:
+> (_line_:_column_)_token-type_:_keyword_/_text_/_item-list_
+
+Where:
+
+* _line_, _column_ - line and column (indentation) numbers, one-based
+* _token-type_ - the token type, without leading #, e.g. `StepLine`
+* _keyword_ - matched keyword (including spaces where necessary, e.g. after `Given`), or empty
+* _text_ - matched text (depending on the token type), or empty
+* _item-list_ - _column_:item elements, separated by comma. Used for TagLine and TableRow (e.g. `1:@tag1,10:@tag2`)
+
+### Examples
+
+`Feature: Minimal` => `(1:1)FeatureLine:Feature/Minimal/`
+
+## .ast file format
