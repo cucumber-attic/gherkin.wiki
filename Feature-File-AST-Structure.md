@@ -10,6 +10,7 @@ This abstract description contains the structure of the abstract syntax tree (AS
 * In this pseudo code we used ruby naming convention, but this can be adapted to the concrete programming language.
 * AST is a tree of objects. For better clarity we defined explicitly named sub-collections (e.g. steps or decnario_definitions). In addition to that, the language implementations can provide generalized sub-item accessors (e.g. 'children' property or implementing enumerable interfaces) to be able to write visitors more easily.
 * The sub-item collections should be exposed as public members, but keep immutability in mind (e.g. #freeze! in ruby, unmodifiableList() in Java).
+* The Gherkin parser is not responsible for opening/reading files, but the client implementations should pass in the necessary IO/reader objects. Hence the Location does not hold a file path. 
 * We have not defined the interfaces / mixins that help processing the AST. These can be defined depending on the language specifics, if needed. We thought of:
   * HasHeader - the ones that has keyword, title and description (Feature, Background, Scenario, Scenario Outline, Examples)
   * HasTags - the ones with tags attached (Feature, Scenario, Scenario Outline, Examples)
@@ -93,6 +94,5 @@ This abstract description contains the structure of the abstract syntax tree (AS
 * value : string //the entire original line, so including '#' and whitespaces before/after
 
 ## Location
-* filepath : string
 * line : int // 1-based index
 * column : int // 1-based index
