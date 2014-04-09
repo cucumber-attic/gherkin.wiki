@@ -11,6 +11,8 @@ Where:
 * _text_ - matched text (depending on the token type), or empty
 * _item-list_ - _column_:item elements, separated by comma. Used for TagLine and TableRow (e.g. `1:@tag1,10:@tag2`)
 
+Reference implementation: [TokenFormatter.cs](https://github.com/cucumber/gherkin3/blob/master/csharp/Gherkin.Specs/TokenFormatter.cs)
+
 ### Examples
 
 * `Feature: Minimal` at line ` => `(1:1)FeatureLine:Feature/Minimal/`
@@ -27,3 +29,5 @@ Where:
 * DocString always delimited with triple quote (so might cause an invalid gherkin)
 * tags are provided in one line
 * `#language:xx` header is included if _xx_ is not `en`
+
+Reference implementation: [TestAstFormatter.cs](https://github.com/cucumber/gherkin3/blob/master/csharp/Gherkin.Specs/TestAstFormatter.cs)
