@@ -19,3 +19,11 @@ Where:
 * `# this is a comment` at line 30 => `(30:1)Comment:/# this is a comment/`
 
 ## .ast file format
+
+* title keywords are not indented
+* step lines are indented with two spaces
+* step arguments are indented with four spaces
+* no spaces, cell sizing for table rows
+* DocString always delimited with triple quote (so might cause an invalid gherkin)
+* tags are provided in one line
+* `#language:xx` header is included if _xx_ is not `en`
