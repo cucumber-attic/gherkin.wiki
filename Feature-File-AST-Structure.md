@@ -72,7 +72,6 @@ This abstract description contains the structure of the abstract syntax tree (AS
 * content : string
 
 ## DataTable : StepArg
-* location : Location
 * rows : list of TableRow
 
 ## EmptyStepArg : StepArg
