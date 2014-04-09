@@ -13,6 +13,9 @@ Where:
 
 ### Examples
 
-`Feature: Minimal` => `(1:1)FeatureLine:Feature/Minimal/`
+* `Feature: Minimal` at line ` => `(1:1)FeatureLine:Feature/Minimal/`
+* `@scenario_tag1 @scenario_tag2` at line 5 => `(5:1)TagLine://1:@scenario_tag1,16:@scenario_tag2`
+* `      |   foo|bar|    boz    |` at line 10 => `(10:7)TableRow://11:foo,15:bar,23:boz`
+* `# this is a comment` at line 30 => `(30:1)Comment:/# this is a comment/`
 
 ## .ast file format
