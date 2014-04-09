@@ -11,7 +11,7 @@ Where:
 * _text_ - matched text (depending on the token type), or empty
 * _item-list_ - _column_:item elements, separated by comma. Used for TagLine and TableRow (e.g. `1:@tag1,10:@tag2`)
 
-Reference implementation: [TokenFormatter.cs](https://github.com/cucumber/gherkin3/blob/master/csharp/Gherkin.Specs/TokenFormatter.cs)
+Reference implementation: [TestTokenFormatter.cs](https://github.com/cucumber/gherkin3/blob/master/csharp/Gherkin.Specs/TestTokenFormatter.cs)
 
 ### Examples
 
