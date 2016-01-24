@@ -11,7 +11,7 @@ Where:
 * _text_ - matched text (depending on the token type), or empty
 * _item-list_ - _column_:item elements, separated by comma. Used for TagLine and TableRow (e.g. `1:@tag1,10:@tag2`)
 
-Reference implementation: [TestTokenFormatter.cs](https://github.com/cucumber/gherkin-dotnet/blob/master/Gherkin.TokensGenerator/TestTokenFormatter.cs)
+Reference implementation: [TestTokenFormatter.cs](https://github.com/cucumber/gherkin/blob/master/dotnet/Gherkin.TokensGenerator/TestTokenFormatter.cs)
 
 ### Examples
 
@@ -30,4 +30,4 @@ Reference implementation: [TestTokenFormatter.cs](https://github.com/cucumber/gh
 * tags are provided in one line
 * `#language:xx` header is included if _xx_ is not `en`
 
-Reference implementation: [TestAstFormatter.cs](https://github.com/cucumber/gherkin-dotnet/blob/master/Gherkin.AstGenerator/TestAstFormatter.cs)
+Reference implementation: [TestAstFormatter.cs](https://github.com/cucumber/gherkin/blob/master/dotnet/Gherkin.AstGenerator/TestAstFormatter.cs)
